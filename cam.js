@@ -1,0 +1,2 @@
+import * as THREE from 'three';
+export function createCameraRig(camera,target){const look=new THREE.Vector3(),desired=new THREE.Vector3();return{enabled:true,update(dt,s){if(!this.enabled)return;desired.set(target.position.x-Math.sin(s.heading)*8.7,2.87,target.position.z+Math.cos(s.heading)*8.7);camera.position.lerp(desired,1-Math.pow(.001,dt));look.set(target.position.x,1.0,target.position.z);camera.lookAt(look);}};}
